@@ -1,39 +1,57 @@
-﻿# Nusantara Journey Tour & Travel
+# Nusantara Journey Travel App
 
-Website katalog perjalanan berbahasa Indonesia untuk Nusantara Journey Tour & Travel di Batam. Situs menggunakan HTML, CSS, dan JavaScript statis dengan Supabase untuk data katalog, autentikasi admin, ulasan, penyimpanan media, serta fungsi AI.
+Website katalog dan aplikasi web progresif (PWA) untuk Nusantara Journey Tour & Travel di Batam. Pengunjung dapat melihat paket perjalanan, membaca dan mengirim ulasan, lalu menghubungi tim melalui WhatsApp. Tim mengelola paket dan moderasi ulasan dari dashboard admin.
+
+**Situs produksi:** [nusantarajourney.vercel.app](https://nusantarajourney.vercel.app/)
+
+## Fitur
+
+- Katalog paket dengan pencarian, filter, dan halaman detail.
+- Informasi layanan, visi dan misi, testimoni, serta kontak usaha.
+- Formulir ulasan pelanggan dengan rating. Ulasan menunggu persetujuan admin sebelum ditampilkan; ulasan panjang memiliki tombol **Baca selengkapnya** dan tanggal kirim.
+- Dashboard admin untuk mengelola paket, foto/video, dan ulasan.
+- Tema terang/gelap, tampilan responsif, carousel, dan dukungan instalasi serta akses offline PWA.
+- Cloudflare Turnstile untuk login admin dan Edge Function untuk membuat draf deskripsi paket dengan Gemini.
+- Rate limit server-side kiriman ulasan: maksimal tiga ulasan per alamat IP per jam.
+
+Pemesanan dan pembayaran online belum tersedia. Pengunjung menghubungi tim untuk bertanya dan memesan melalui WhatsApp.
 
 ## Menjalankan secara lokal
 
-Buka `index.html` untuk melihat halaman katalog. Untuk mencoba service worker/PWA, jalankan server lokal, misalnya:
+Pastikan Node.js tersedia, lalu jalankan server statis dari direktori proyek:
 
 ```sh
 npx serve .
 ```
 
-Lalu buka alamat localhost yang ditampilkan. Detail konfigurasi Supabase dan Edge Function ada di [`supabase/README.md`](supabase/README.md).
+Buka alamat localhost yang ditampilkan. Server lokal disarankan agar tautan relatif dan service worker/PWA berfungsi dengan benar. Halaman utama ada di `index.html`; dashboard admin ada di `admin.html`.
 
-## Fitur
+## Teknologi
 
-- Landing page, carousel hero, pencarian dan filter paket, halaman detail, layanan, testimoni, alamat, peta, dan tautan WhatsApp.
-- Dashboard admin untuk mengelola paket dan moderasi ulasan.
-- Rate limit server-side untuk kiriman ulasan publik: maksimal tiga ulasan per alamat IP per jam.
-- Cloudflare Turnstile pada autentikasi admin melalui Supabase Auth.
-- Edge Function untuk membuat draf deskripsi paket dengan Gemini.
-- Tema terang/gelap, layout responsif, dan dukungan instalasi PWA.
+- HTML, CSS, dan JavaScript tanpa framework atau proses build.
+- Supabase Database, Auth, Storage, dan Edge Functions.
+- Vercel untuk hosting situs.
+- Cloudflare Turnstile dan Gemini untuk fitur terkait admin.
 
-Pemesanan dan konfirmasi saat ini dilakukan dengan tim melalui WhatsApp; situs belum menyediakan checkout atau pembayaran online.
+## Konfigurasi dan keamanan
 
-## Konfigurasi yang sedang digunakan
+Frontend membaca URL Supabase, publishable/anon key, dan sitekey Turnstile dari `supabase-config.js`. Publishable/anon key dan sitekey memang digunakan di browser; batasi akses melalui kebijakan RLS dan konfigurasi Supabase yang benar.
 
-Frontend sudah dikonfigurasi memakai URL Supabase dan publishable/anon key di `supabase-config.js`. Nilai tersebut memang digunakan di browser dan bukan secret; keamanan data tetap bergantung pada kebijakan RLS. Sitekey Turnstile juga bersifat publik. Jangan pernah menaruh `service_role` key, Turnstile secret, atau Gemini API key di frontend, Git, maupun dokumen.
+Jangan menaruh `service_role` key, Turnstile secret, atau `GEMINI_API_KEY` di file frontend atau Git. Simpan secret di pengaturan server Supabase. `.env.example` hanya contoh nama variabel dan bukan konfigurasi yang otomatis dibaca situs statis.
 
-Secret Turnstile dan `GEMINI_API_KEY` disimpan di pengaturan server Supabase. Migrasi pembatasan AI sudah diterapkan dan Edge Function `generate-package-description` sudah dideploy. Untuk membuat environment/proyek Supabase baru atau menjalankan ulang migrasi, ikuti [`supabase/README.md`](supabase/README.md).
+Panduan menyiapkan Supabase, skema database, Edge Functions, migrasi rate limit, CAPTCHA, dan media ada di [`supabase/README.md`](supabase/README.md).
 
-## Sebelum rilis untuk pelanggan
+## Data usaha dan paket
 
-- Verifikasi harga, itinerary, fasilitas, ketersediaan paket, logo, serta materi foto sebelum dipublikasikan. Data katalog awal adalah estimasi/contoh dan tidak boleh dianggap sebagai penawaran resmi sebelum diverifikasi.
-- Terapkan rate limit login yang lebih ketat pada Supabase Auth dan aktifkan MFA untuk akun admin.
-- Pertimbangkan CAPTCHA tambahan untuk formulir ulasan jika spam masih terjadi. Rate limit server-side membatasi tiga kiriman per IP per jam; ulasan tetap menunggu moderasi.
-- Lakukan smoke test akhir pada ukuran mobile dan desktop di domain produksi, termasuk katalog, detail, login admin, unggah media, moderasi ulasan, dan tautan WhatsApp.
+- Nomor WhatsApp yang digunakan situs: `0823 8957 1315`.
+- Paket, harga, itinerary, fasilitas, dan materi foto awal dapat berupa contoh atau estimasi. Verifikasi semuanya dengan pemilik sebelum dianggap sebagai penawaran resmi.
+- Migrasi untuk memperbarui nomor WhatsApp di proyek Supabase yang sudah ada tersedia di [`supabase/update-whatsapp-number.sql`](supabase/update-whatsapp-number.sql). Pastikan migrasi sesuai kondisi database sebelum menerapkannya.
 
-Nomor WhatsApp yang tercantum di company profile: `0823 8957 1315`. Untuk proyek Supabase yang sudah ada, migrasi kontak tersedia di [`supabase/update-whatsapp-number.sql`](supabase/update-whatsapp-number.sql); migrasi belum diterapkan ke database.
+## Rilis dan pemeliharaan
+
+- Situs saat ini dihosting di Vercel. Perubahan yang di-push ke branch produksi dapat memicu deployment sesuai pengaturan proyek Vercel.
+- Perubahan HTML/CSS/JavaScript tidak memerlukan proses build.
+- Perubahan skema atau migrasi SQL harus diterapkan ke proyek Supabase secara terpisah. Edge Function juga perlu di-deploy secara terpisah.
+- Setelah perubahan, tinjau alur katalog, detail paket, login admin, unggah media, moderasi ulasan, dan tautan WhatsApp pada layar desktop dan ponsel.
+
+Jangan commit kredensial, data pelanggan, atau file lokal yang berisi secret.
