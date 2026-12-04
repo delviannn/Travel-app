@@ -81,21 +81,22 @@
     if (typeof day === 'object' && day) {
       const activities = Array.isArray(day.activities)
         ? day.activities.map(activity => typeof activity === 'object' && activity
-          ? { time: activity.time || '', activity: activity.activity || activity.description || '' }
-          : { time: '', activity: String(activity || '') })
-        : [{ time: '', activity: String(day.activities || '') }];
+          ? { startTime: activity.startTime || activity.time || '', endTime: activity.endTime || '', activity: activity.activity || activity.description || '' }
+          : { startTime: '', endTime: '', activity: String(activity || '') })
+        : [{ startTime: '', endTime: '', activity: String(day.activities || '') }];
       return { day: day.day || `Hari ${index + 1}`, activities };
     }
     const legacy = String(day || '');
     const match = legacy.match(/^((?:Hari\s*)?\d+\s*[—–-])\s*/i);
-    return { day: match ? match[1].replace(/[—–-]\s*$/, '').trim() : `Hari ${index + 1}`, activities: [{ time: '', activity: match ? legacy.slice(match[0].length) : legacy }] };
+    return { day: match ? match[1].replace(/[—–-]\s*$/, '').trim() : `Hari ${index + 1}`, activities: [{ startTime: '', endTime: '', activity: match ? legacy.slice(match[0].length) : legacy }] };
   }
 
   function renderItineraryActivities(activities = []) {
-    const rows = activities.length ? activities : [{ time: '', activity: '' }];
+    const rows = activities.length ? activities : [{ startTime: '', endTime: '', activity: '' }];
     return rows.map((entry, index) => `
       <div class="itinerary-activity-row">
-        <label>Jam<input data-activity-time type="time" value="${esc(entry.time || '')}" aria-label="Jam kegiatan ${index + 1}"></label>
+        <label>Jam mulai<input data-activity-start type="time" value="${esc(entry.startTime || entry.time || '')}" aria-label="Jam mulai kegiatan ${index + 1}"></label>
+        <label>Jam selesai<input data-activity-end type="time" value="${esc(entry.endTime || '')}" aria-label="Jam selesai kegiatan ${index + 1}"></label>
         <label>Kegiatan<input data-activity-text value="${esc(entry.activity || '')}" maxlength="300" placeholder="Contoh: Sarapan di hotel" aria-label="Keterangan kegiatan ${index + 1}"></label>
         <button type="button" class="text-button itinerary-activity-remove" aria-label="Hapus kegiatan ${index + 1}">Hapus</button>
       </div>`).join('');
@@ -113,7 +114,8 @@
     return [...$('#itineraryDays').querySelectorAll('.itinerary-day-card')].map((card, index) => ({
       day: card.querySelector('[data-itinerary-day]').value.trim() || `Hari ${index + 1}`,
       activities: [...card.querySelectorAll('.itinerary-activity-row')].map(row => ({
-        time: row.querySelector('[data-activity-time]').value,
+        startTime: row.querySelector('[data-activity-start]').value,
+        endTime: row.querySelector('[data-activity-end]').value,
         activity: row.querySelector('[data-activity-text]').value.trim()
       }))
     }));
@@ -214,7 +216,7 @@
       const card = addActivity.closest('.itinerary-day-card');
       const days = readItineraryDays();
       const dayIndex = [...$('#itineraryDays').querySelectorAll('.itinerary-day-card')].indexOf(card);
-      days[dayIndex].activities.push({ time: '', activity: '' });
+      days[dayIndex].activities.push({ startTime: '', endTime: '', activity: '' });
       renderItineraryDays(days);
       $(`#itineraryDays .itinerary-day-card:nth-child(${dayIndex + 1}) .itinerary-activity-row:last-child [data-activity-text]`).focus();
       return;
@@ -288,6 +290,18 @@
     const oldItem = packages.find(item => item.id === existingId);
     const file = $('#pImage').files[0];
     const videoFile = $('#pVideoFile').files[0];
+    const incompleteActivityRow = [...$('#itineraryDays').querySelectorAll('.itinerary-activity-row')].find(row => {
+      const startTime = row.querySelector('[data-activity-start]').value;
+      const endTime = row.querySelector('[data-activity-end]').value;
+      const activity = row.querySelector('[data-activity-text]').value.trim();
+      return (activity && Boolean(startTime) !== Boolean(endTime)) || (!activity && (startTime || endTime));
+    });
+    if (incompleteActivityRow) {
+      $('#packageMessage').textContent = 'Isi jam mulai dan jam selesai sekaligus, atau kosongkan keduanya. Tambahkan keterangan untuk kegiatan berjam.';
+      const startTime = incompleteActivityRow.querySelector('[data-activity-start]').value;
+      incompleteActivityRow.querySelector(startTime ? '[data-activity-end]' : '[data-activity-start]').focus();
+      return;
+    }
     const item = {
       id: existingId || crypto.randomUUID(),
       name: $('#pName').value.trim(),
