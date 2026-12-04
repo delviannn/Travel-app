@@ -78,24 +78,44 @@
   }
 
   function normalizeItineraryDay(day, index) {
-    if (typeof day === 'object' && day) return { day: day.day || `Hari ${index + 1}`, activities: day.activities || '' };
+    if (typeof day === 'object' && day) {
+      const activities = Array.isArray(day.activities)
+        ? day.activities.map(activity => typeof activity === 'object' && activity
+          ? { time: activity.time || '', activity: activity.activity || activity.description || '' }
+          : { time: '', activity: String(activity || '') })
+        : [{ time: '', activity: String(day.activities || '') }];
+      return { day: day.day || `Hari ${index + 1}`, activities };
+    }
     const legacy = String(day || '');
     const match = legacy.match(/^((?:Hari\s*)?\d+\s*[—–-])\s*/i);
-    return { day: match ? match[1].replace(/[—–-]\s*$/, '').trim() : `Hari ${index + 1}`, activities: match ? legacy.slice(match[0].length) : legacy };
+    return { day: match ? match[1].replace(/[—–-]\s*$/, '').trim() : `Hari ${index + 1}`, activities: [{ time: '', activity: match ? legacy.slice(match[0].length) : legacy }] };
+  }
+
+  function renderItineraryActivities(activities = []) {
+    const rows = activities.length ? activities : [{ time: '', activity: '' }];
+    return rows.map((entry, index) => `
+      <div class="itinerary-activity-row">
+        <label>Jam<input data-activity-time type="time" value="${esc(entry.time || '')}" aria-label="Jam kegiatan ${index + 1}"></label>
+        <label>Kegiatan<input data-activity-text value="${esc(entry.activity || '')}" maxlength="300" placeholder="Contoh: Sarapan di hotel" aria-label="Keterangan kegiatan ${index + 1}"></label>
+        <button type="button" class="text-button itinerary-activity-remove" aria-label="Hapus kegiatan ${index + 1}">Hapus</button>
+      </div>`).join('');
   }
 
   function renderItineraryDays(days = []) {
     const container = $('#itineraryDays');
-    container.innerHTML = (days.length ? days : [{ day: 'Hari 1', activities: '' }]).map((entry, index) => {
+    container.innerHTML = (days.length ? days : [{ day: 'Hari 1', activities: [] }]).map((entry, index) => {
       const day = normalizeItineraryDay(entry, index);
-      return `<article class="itinerary-day-card"><div class="itinerary-day-top"><strong>Hari perjalanan ${index + 1}</strong><button type="button" class="text-button itinerary-day-remove" aria-label="Hapus hari ${index + 1}">Hapus</button></div><label>Nama hari<input data-itinerary-day value="${esc(day.day)}" maxlength="40" placeholder="Hari ${index + 1}"></label><label>Rencana kegiatan<textarea data-itinerary-activities rows="3" maxlength="1000" placeholder="Contoh: Tiba, check-in, dan city tour">${esc(day.activities)}</textarea></label></article>`;
+      return `<article class="itinerary-day-card"><div class="itinerary-day-top"><strong>Hari perjalanan ${index + 1}</strong><button type="button" class="text-button itinerary-day-remove" aria-label="Hapus hari ${index + 1}">Hapus hari</button></div><label>Nama hari<input data-itinerary-day value="${esc(day.day)}" maxlength="40" placeholder="Hari ${index + 1}"></label><div class="itinerary-activity-heading"><span>Rundown kegiatan</span><button type="button" class="outline-button itinerary-activity-add">+ Tambah kegiatan</button></div><div class="itinerary-activity-list">${renderItineraryActivities(day.activities)}</div></article>`;
     }).join('');
   }
 
   function readItineraryDays() {
     return [...$('#itineraryDays').querySelectorAll('.itinerary-day-card')].map((card, index) => ({
       day: card.querySelector('[data-itinerary-day]').value.trim() || `Hari ${index + 1}`,
-      activities: card.querySelector('[data-itinerary-activities]').value.trim()
+      activities: [...card.querySelectorAll('.itinerary-activity-row')].map(row => ({
+        time: row.querySelector('[data-activity-time]').value,
+        activity: row.querySelector('[data-activity-text]').value.trim()
+      }))
     }));
   }
 
@@ -183,19 +203,36 @@
 
   $('#addItineraryDay').addEventListener('click', () => {
     const days = readItineraryDays();
-    days.push({ day: `Hari ${days.length + 1}`, activities: '' });
+    days.push({ day: `Hari ${days.length + 1}`, activities: [] });
     renderItineraryDays(days);
-    $('#itineraryDays .itinerary-day-card:last-child [data-itinerary-activities]').focus();
+    $('#itineraryDays .itinerary-day-card:last-child [data-activity-text]').focus();
   });
 
   $('#itineraryDays').addEventListener('click', event => {
+    const addActivity = event.target.closest('.itinerary-activity-add');
+    if (addActivity) {
+      const card = addActivity.closest('.itinerary-day-card');
+      const days = readItineraryDays();
+      const dayIndex = [...$('#itineraryDays').querySelectorAll('.itinerary-day-card')].indexOf(card);
+      days[dayIndex].activities.push({ time: '', activity: '' });
+      renderItineraryDays(days);
+      $(`#itineraryDays .itinerary-day-card:nth-child(${dayIndex + 1}) .itinerary-activity-row:last-child [data-activity-text]`).focus();
+      return;
+    }
+    const removeActivity = event.target.closest('.itinerary-activity-remove');
+    if (removeActivity) {
+      const card = removeActivity.closest('.itinerary-day-card');
+      const days = readItineraryDays();
+      const dayIndex = [...$('#itineraryDays').querySelectorAll('.itinerary-day-card')].indexOf(card);
+      const activityIndex = [...card.querySelectorAll('.itinerary-activity-row')].indexOf(removeActivity.closest('.itinerary-activity-row'));
+      days[dayIndex].activities.splice(activityIndex, 1);
+      renderItineraryDays(days);
+      return;
+    }
     const button = event.target.closest('.itinerary-day-remove');
     if (!button) return;
     const cards = [...$('#itineraryDays').querySelectorAll('.itinerary-day-card')];
-    const days = cards.filter(card => card !== button.closest('.itinerary-day-card')).map(card => ({
-      day: card.querySelector('[data-itinerary-day]').value,
-      activities: card.querySelector('[data-itinerary-activities]').value
-    }));
+    const days = readItineraryDays().filter((_, index) => cards[index] !== button.closest('.itinerary-day-card'));
     renderItineraryDays(days);
   });
 
@@ -260,7 +297,7 @@
       videoUrl: videoFile ? '' : $('#pVideoUrl').value.trim(),
       duration: $('#pDuration').value.trim() || 'Belum dikonfirmasi',
       description: $('#pDescription').value.trim(),
-      itinerary: readItineraryDays().filter(day => day.activities),
+      itinerary: readItineraryDays().map(day => ({ ...day, activities: day.activities.filter(entry => entry.activity) })).filter(day => day.activities.length),
       included: [],
       excluded: readPackageItems('excludedItems', 'data-excluded-item'),
       image: oldItem?.image || './assets/batam-bintan.jpg',
@@ -364,7 +401,7 @@
       if (!backend?.ready) throw new Error('Hubungkan Supabase untuk memakai AI.');
       $('#pDescription').value = await backend.generateDescription({
         name, destination, category: $('#pCategory').value,
-        duration: $('#pDuration').value.trim(), itinerary: readItineraryDays().filter(day => day.activities).map(day => `${day.day} — ${day.activities}`)
+        duration: $('#pDuration').value.trim(), itinerary: readItineraryDays().map(day => ({ ...day, activities: day.activities.filter(entry => entry.activity) })).filter(day => day.activities.length)
       });
       $('#packageMessage').textContent = 'Draf selesai. Periksa dan sesuaikan sebelum menyimpan.';
     } catch (error) {
