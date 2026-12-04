@@ -21,16 +21,8 @@ const rows = (arr, empty) => arr && arr.length ? arr.map((entry, index) => {
       const activity = typeof activityEntry === 'object' && activityEntry
         ? (activityEntry.activity || activityEntry.description || '')
         : String(activityEntry || '');
-      const start = typeof activityEntry === 'object' && activityEntry
-        ? (activityEntry.startTime || activityEntry.time || '')
-        : '';
-      const end = typeof activityEntry === 'object' && activityEntry ? (activityEntry.endTime || '') : '';
       if (!activity) return '';
-      const timeLabel = start && end ? `${esc(start)}–${esc(end)}`
-        : start ? `${esc(start)}–(jam selesai belum diisi)`
-          : end ? `(jam mulai belum diisi)–${esc(end)}` : '';
-      const time = timeLabel ? `<time>${timeLabel}</time>` : '';
-      return `<li class="itinerary-activity">${time}<span>${esc(activity)}</span></li>`;
+      return `<li class="itinerary-activity"><span>${esc(activity)}</span></li>`;
     }).join('') + '</ul>'
     : '<p>' + esc(activities) + '</p>';
 
