@@ -206,8 +206,25 @@
     return data.description;
   }
 
+  async function parseItinerary(details) {
+    const { data, error } = await client.functions.invoke('parse-package-itinerary', { body: details });
+    if (error) {
+      let message = error.message || 'AI gagal mengubah catatan menjadi rundown.';
+      try {
+        const response = error.context;
+        if (response && typeof response.json === 'function') {
+          const body = await response.json();
+          if (typeof body?.error === 'string') message = body.error;
+        }
+      } catch { /* Keep the SDK error when the response has no JSON body. */ }
+      throw new Error(message);
+    }
+    if (!Array.isArray(data?.days)) throw new Error('AI belum menghasilkan rundown.');
+    return data;
+  }
+
   window.njBackend = {
     ready, client, loadPackages, loadReviews, saveReview, setReviewVisible, removeReview, savePackage, removePackage, setVisible,
-    signIn, currentAdmin, signOut, changePassword, generateDescription
+    signIn, currentAdmin, signOut, changePassword, generateDescription, parseItinerary
   };
 })();

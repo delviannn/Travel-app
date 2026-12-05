@@ -49,6 +49,12 @@
             <p id="packageMessage" class="inline-message" role="status" aria-live="polite"></p>
             <div class="itinerary-editor-heading"><span class="field-label">Rundown perjalanan</span><button type="button" id="addItineraryDay" class="outline-button">+ Tambah hari</button></div>
             <p class="itinerary-editor-help">Susun kegiatan per hari sesuai urutan perjalanan. Tambahkan rincian yang perlu diketahui pelanggan.</p>
+            <div class="itinerary-ai-import">
+              <label>Impor catatan itinerary <span class="field-note">Pilih file teks .txt/.md atau tempel catatan di bawah.</span><input id="itineraryNoteFile" type="file" accept=".txt,.md,text/plain,text/markdown"></label>
+              <label>Catatan perjalanan<textarea id="itineraryNoteText" rows="5" maxlength="12000" placeholder="Contoh: Hari 1 tiba di Batam, makan siang, city tour, check-in hotel. Hari 2 sarapan, berangkat ke Bintan, waktu bebas."></textarea></label>
+              <div class="itinerary-ai-actions"><button type="button" id="convertItineraryNote" class="outline-button">✦ Ubah catatan jadi rundown</button><span id="itineraryAiMessage" role="status" aria-live="polite"></span></div>
+              <p class="itinerary-editor-help">AI menyusun urutan hari dan kegiatan tanpa membuat jam. Tinjau hasilnya; konversi akan mengganti rundown di editor setelah dikonfirmasi.</p>
+            </div>
             <div id="itineraryDays" class="itinerary-editor"></div>
             <div class="package-items-editor">
               <section><div class="itinerary-editor-heading"><span class="field-label">Tidak termasuk</span><button type="button" id="addExcludedItem" class="outline-button">+ Tambah item</button></div><div id="excludedItems" class="package-item-list"></div></section>

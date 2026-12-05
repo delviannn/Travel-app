@@ -208,6 +208,49 @@
     $('#itineraryDays .itinerary-day-card:last-child [data-activity-text]').focus();
   });
 
+  $('#itineraryNoteFile').addEventListener('change', async event => {
+    const file = event.currentTarget.files[0];
+    if (!file) return;
+    if (file.size > 12000) {
+      $('#itineraryAiMessage').textContent = 'Ukuran file maksimal 12 KB. Tempel sebagian catatan jika lebih panjang.';
+      event.currentTarget.value = '';
+      return;
+    }
+    try {
+      $('#itineraryNoteText').value = await file.text();
+      $('#itineraryAiMessage').textContent = `Catatan “${file.name}” siap dikonversi.`;
+    } catch {
+      $('#itineraryAiMessage').textContent = 'File tidak dapat dibaca. Gunakan file teks .txt atau .md.';
+    }
+  });
+
+  $('#convertItineraryNote').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    const note = $('#itineraryNoteText').value.trim();
+    if (!note) {
+      $('#itineraryAiMessage').textContent = 'Pilih file catatan atau tempel teks itinerary terlebih dahulu.';
+      $('#itineraryNoteText').focus();
+      return;
+    }
+    const hasCurrentActivities = [...$('#itineraryDays').querySelectorAll('[data-activity-text]')].some(input => input.value.trim());
+    if (hasCurrentActivities && !confirm('Ganti rundown yang sedang ada di editor dengan hasil konversi AI?')) return;
+
+    button.disabled = true;
+    $('#itineraryAiMessage').textContent = 'AI sedang menyusun urutan hari dan kegiatan…';
+    try {
+      if (!backend?.ready) throw new Error('Hubungkan Supabase untuk memakai konversi AI.');
+      const result = await backend.parseItinerary({ text: note });
+      if (!Array.isArray(result.days) || !result.days.length) throw new Error('AI tidak menemukan susunan hari. Tambahkan detail itinerary lalu coba lagi.');
+      renderItineraryDays(result.days);
+      $('#itineraryAiMessage').textContent = 'Rundown terisi. Periksa dan sesuaikan urutan serta keterangannya sebelum menyimpan paket.';
+      $('#itineraryDays').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (error) {
+      $('#itineraryAiMessage').textContent = error.message || 'Catatan gagal dikonversi. Coba lagi.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   $('#itineraryDays').addEventListener('click', event => {
     const addActivity = event.target.closest('.itinerary-activity-add');
     if (addActivity) {
