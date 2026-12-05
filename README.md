@@ -43,9 +43,7 @@ Panduan menyiapkan Supabase, skema database, Edge Functions, migrasi rate limit,
 
 Untuk mengimpor rundown, buka editor paket di dashboard admin. Tempel catatan atau pilih berkas `.txt`/`.md`, lalu pilih **Ubah catatan jadi rundown**. Hasil AI masuk sebagai draf yang perlu diperiksa dan disunting admin sebelum paket disimpan. Fitur ini memerlukan koneksi internet dan sesi admin aktif.
 
-Kebutuhan dan cakupan produk dirangkum di [`PRD Nusantara Journey Travel App.md`](PRD%20Nusantara%20Journey%20Travel%20App.md).
-
-Instruksi dan contoh prompt AI untuk draf deskripsi serta rundown itinerary ada di [`Prompts.md`](Prompts.md).
+Panduan desain, prompt AI, dan catatan progres ada di folder [`docs/`](docs/README.md). Dokumen perencanaan/wawancara yang bersifat internal disimpan lokal dan tidak dilacak Git.
 
 ## Data usaha dan paket
 

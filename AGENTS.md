@@ -11,7 +11,7 @@ Nusantara Journey Tour & Travel is an Indonesian-language static travel catalog 
 - `app.js`, `detail.js`, `admin.js`: page behavior. `supabase-browser.js` wraps browser-side Supabase calls.
 - `supabase-config.js`: browser-safe project URL, publishable/anon key, and optional public Turnstile site key. Never put service-role keys, CAPTCHA secrets, or AI provider keys here.
 - `supabase/schema.sql` and subsequent SQL files: database schema, RLS policies, and hardening changes. `supabase/functions/`: Edge Functions, including `generate-package-description` and `parse-package-itinerary`.
-- `README.md`, `DESIGN.md`, `supabase/README.md`, `PRD Nusantara Journey Travel App.md`, and `Prompts.md`: setup, visual guidance, deployment details, product requirements, and AI prompt behavior. `progress.md` records the latest project handoff state.
+- `README.md` is the project entry point; `docs/` contains design guidance, prompt examples, and progress notes; `supabase/README.md` covers backend setup and deployment.
 - `vercel.json`: response security headers and Content Security Policy. Update it when adding a new external script, image, API, or font origin.
 - `sw.js`, `manifest.webmanifest`, `offline.html`: progressive web app support.
 
@@ -24,6 +24,7 @@ Nusantara Journey Tour & Travel is an Indonesian-language static travel catalog 
 - Keep secrets in Supabase/Vercel server-side settings or local ignored environment files. Never print or commit secret values. The browser Turnstile site key is public; its matching secret is server-side only.
 - When changing external origins, review CSP in `vercel.json`. Keep function origin checks, bounded request bodies, authentication, authorization, and quota enforcement in place.
 - SQL changes for an existing deployment need an explicit migration path; do not assume editing `schema.sql` updates the live database. Edge Function changes require deployment separately.
+- `docs/private/` is local-only and ignored by Git. Never stage or push its contents, including PRDs, interview notes, and source documents.
 - Do not edit generated/cache files such as `supabase/.temp/`. Check `git status` before and after edits to avoid including unrelated user changes.
 
 ## Main user flows

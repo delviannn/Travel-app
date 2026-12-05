@@ -3,3 +3,4 @@
 !.env.example
 supabase/functions/.env
 supabase/.temp/
+/docs/private/

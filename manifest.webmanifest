@@ -12,7 +12,7 @@
   "description": "Katalog paket perjalanan Nusantara Journey.",
   "categories": ["travel", "shopping"],
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ],
   "shortcuts": [
     { "name": "Lihat katalog", "short_name": "Katalog", "url": "./index.html#paket" },
