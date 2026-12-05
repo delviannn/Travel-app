@@ -184,6 +184,6 @@ Tinjau PWA Nusantara Journey di desktop dan ponsel. Periksa manifest dan instala
 
 ## Referensi implementasi
 
-- `supabase/functions/generate-package-description/index.ts`
-- `supabase/functions/parse-package-itinerary/index.ts`
-- `app.js`, `detail.js`, `admin.js`, `index.html`, `detail.html`, `admin.html`
+- `../supabase/functions/generate-package-description/index.ts`
+- `../supabase/functions/parse-package-itinerary/index.ts`
+- `../js/app.js`, `../js/detail.js`, `../js/admin.js`, `../index.html`, `../detail.html`, `../admin.html`

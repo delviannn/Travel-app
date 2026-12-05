@@ -27,7 +27,7 @@ Metadata sesi (tanggal, waktu, pewawancara, narasumber, metode, dan persetujuan)
 ## Panduan pengembangan
 
 - Proyek memakai HTML, CSS, dan JavaScript tanpa proses build. Jalankan server statis lokal dengan `npx serve .`.
-- Panduan dokumentasi ada di [`README.md`](README.md); detail konfigurasi, migrasi, secret server, dan deployment Edge Function ada di [`../supabase/README.md`](../supabase/README.md).
+- Panduan dokumentasi ada di [`../README.md`](../README.md); detail konfigurasi, migrasi, secret server, dan deployment Edge Function ada di [`../supabase/README.md`](../supabase/README.md).
 - Jangan commit secret, data pelanggan, atau file lokal yang memuat kredensial.
 - Jangan commit isi folder `docs/private/`.
 - Perubahan remote seperti push, deployment, atau migrasi harus sesuai permintaan pemilik proyek.

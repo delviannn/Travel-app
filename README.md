@@ -35,7 +35,7 @@ Buka alamat localhost yang ditampilkan. Server lokal disarankan agar tautan rela
 
 ## Konfigurasi dan keamanan
 
-Frontend membaca URL Supabase, publishable/anon key, dan sitekey Turnstile dari `supabase-config.js`. Publishable/anon key dan sitekey memang digunakan di browser; batasi akses melalui kebijakan RLS dan konfigurasi Supabase yang benar.
+Frontend membaca URL Supabase, publishable/anon key, dan sitekey Turnstile dari `js/supabase-config.js`. Publishable/anon key dan sitekey memang digunakan di browser; batasi akses melalui kebijakan RLS dan konfigurasi Supabase yang benar.
 
 Jangan menaruh `service_role` key, Turnstile secret, atau `GEMINI_API_KEY` di file frontend atau Git. Simpan secret di pengaturan server Supabase. `.env.example` hanya contoh nama variabel dan bukan konfigurasi yang otomatis dibaca situs statis.
 

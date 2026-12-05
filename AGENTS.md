@@ -7,9 +7,9 @@ Nusantara Journey Tour & Travel is an Indonesian-language static travel catalog 
 ## Important files
 
 - `index.html`, `detail.html`, `admin.html`: public landing/catalog, package detail, and owner dashboard.
-- `styles.css`: shared design system, responsive layouts, theme styles, and component styles.
-- `app.js`, `detail.js`, `admin.js`: page behavior. `supabase-browser.js` wraps browser-side Supabase calls.
-- `supabase-config.js`: browser-safe project URL, publishable/anon key, and optional public Turnstile site key. Never put service-role keys, CAPTCHA secrets, or AI provider keys here.
+- `css/styles.css`: shared design system, responsive layouts, theme styles, and component styles.
+- `js/app.js`, `js/detail.js`, `js/admin.js`: page behavior. `js/supabase-browser.js` wraps browser-side Supabase calls.
+- `js/supabase-config.js`: browser-safe project URL, publishable/anon key, and optional public Turnstile site key. Never put service-role keys, CAPTCHA secrets, or AI provider keys here.
 - `supabase/schema.sql` and subsequent SQL files: database schema, RLS policies, and hardening changes. `supabase/functions/`: Edge Functions, including `generate-package-description` and `parse-package-itinerary`.
 - `README.md` is the project entry point; `docs/` contains design guidance, prompt examples, and progress notes; `supabase/README.md` covers backend setup and deployment.
 - `vercel.json`: response security headers and Content Security Policy. Update it when adding a new external script, image, API, or font origin.

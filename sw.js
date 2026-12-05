@@ -1,7 +1,7 @@
-const CACHE='nusantara-journey-v25';
+const CACHE='nusantara-journey-v26';
 const CORE=[
-  './','./index.html','./detail.html','./admin.html','./offline.html','./styles.css','./app.js','./detail.js','./admin.js','./theme.js','./theme-init.js','./manifest.webmanifest','./assets/icon.svg','./assets/nusantara-journey-logo.svg','./assets/nusantara-journey-mark.svg',
-  './supabase-config.js','./supabase-browser.js',
+  './','./index.html','./detail.html','./admin.html','./offline.html','./css/styles.css','./js/app.js','./js/detail.js','./js/admin.js','./js/theme.js','./js/theme-init.js','./manifest.webmanifest','./assets/icon.svg','./assets/nusantara-journey-logo.svg','./assets/nusantara-journey-mark.svg',
+  './js/supabase-config.js','./js/supabase-browser.js',
   './assets/batam-bintan.jpg','./assets/batam-city.jpg','./assets/bali.jpg',
   './assets/labuan-bajo.jpg','./assets/singapore.jpg','./assets/japan.jpg'
 ];

@@ -6,7 +6,7 @@ A calm, editorial travel brand: deep navy and warm paper establish trust, muted 
 
 ## Design tokens
 
-The current shared palette is defined at the top of `styles.css`:
+The current shared palette is defined at the top of `../css/styles.css`:
 
 - Navy `#122b4e` and blue `#17385d`: hero, dark sections, primary buttons.
 - Gold `#e4bd71`: accents, small markers, emphasized italic text.
@@ -35,4 +35,4 @@ Typography uses DM Sans for interface and body text and Playfair Display for dis
 
 ## Editing guidance
 
-`styles.css` currently contains many compressed rules. When editing, target existing component selectors, keep responsive overrides together with the existing breakpoints, and avoid broad selector changes that unintentionally affect the catalog, detail page, or admin. Add a new external asset origin only with a corresponding CSP review in `vercel.json`.
+`../css/styles.css` currently contains many compressed rules. When editing, target existing component selectors, keep responsive overrides together with the existing breakpoints, and avoid broad selector changes that unintentionally affect the catalog, detail page, or admin. Add a new external asset origin only with a corresponding CSP review in `vercel.json`.

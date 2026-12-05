@@ -4,7 +4,7 @@ Dokumen ini menjelaskan konfigurasi environment yang sedang digunakan serta cara
 
 ## Status deployment saat ini
 
-- Situs sudah menggunakan URL proyek Supabase dan publishable/anon key di `supabase-config.js`.
+- Situs sudah menggunakan URL proyek Supabase dan publishable/anon key di `js/supabase-config.js`.
 - Turnstile untuk autentikasi admin sudah dikonfigurasi dan berhasil berfungsi. Sitekey berada di konfigurasi browser; secret pasangannya disimpan di Supabase Auth.
 - Migrasi `harden-ai-abuse.sql` sudah diterapkan pada proyek yang ada. Migrasi ini menambah kuota lima permintaan AI per admin per menit.
 - Edge Function `generate-package-description` sudah dideploy dan memakai Gemini melalui secret server `GEMINI_API_KEY`.
@@ -35,9 +35,9 @@ Untuk project yang sudah memiliki skema lama, tinjau dan jalankan migrasi yang d
 
 ### 2. Konfigurasi website
 
-Salin Project URL dan publishable key (atau legacy anon key) dari **Project Settings → API** ke `supabase-config.js`. Nilai ini untuk akses browser dan harus dilindungi oleh RLS. Jangan masukkan `service_role` key.
+Salin Project URL dan publishable key (atau legacy anon key) dari **Project Settings → API** ke `js/supabase-config.js`. Nilai ini untuk akses browser dan harus dilindungi oleh RLS. Jangan masukkan `service_role` key.
 
-Untuk mengaktifkan CAPTCHA, buat widget Cloudflare Turnstile dengan hostname situs, isi sitekey publik sebagai `captchaSiteKey` di `supabase-config.js`, lalu aktifkan CAPTCHA pada **Authentication → Bot and Abuse Protection** menggunakan secret widget yang cocok. Simpan secret hanya di dashboard Supabase.
+Untuk mengaktifkan CAPTCHA, buat widget Cloudflare Turnstile dengan hostname situs, isi sitekey publik sebagai `captchaSiteKey` di `js/supabase-config.js`, lalu aktifkan CAPTCHA pada **Authentication → Bot and Abuse Protection** menggunakan secret widget yang cocok. Simpan secret hanya di dashboard Supabase.
 
 ### 3. Edge Functions
 
