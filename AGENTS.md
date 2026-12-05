@@ -11,7 +11,7 @@ Nusantara Journey Tour & Travel is an Indonesian-language static travel catalog 
 - `app.js`, `detail.js`, `admin.js`: page behavior. `supabase-browser.js` wraps browser-side Supabase calls.
 - `supabase-config.js`: browser-safe project URL, publishable/anon key, and optional public Turnstile site key. Never put service-role keys, CAPTCHA secrets, or AI provider keys here.
 - `supabase/schema.sql` and subsequent SQL files: database schema, RLS policies, and hardening changes. `supabase/functions/`: Edge Functions, including `generate-package-description` and `parse-package-itinerary`.
-- `README.md`, `DESIGN.md`, `supabase/README.md`, and `PRD Nusantara Journey Travel App.md`: setup, visual guidance, deployment details, and product requirements. `progress.md` records the latest project handoff state.
+- `README.md`, `DESIGN.md`, `supabase/README.md`, `PRD Nusantara Journey Travel App.md`, and `Prompts.md`: setup, visual guidance, deployment details, product requirements, and AI prompt behavior. `progress.md` records the latest project handoff state.
 - `vercel.json`: response security headers and Content Security Policy. Update it when adding a new external script, image, API, or font origin.
 - `sw.js`, `manifest.webmanifest`, `offline.html`: progressive web app support.
 

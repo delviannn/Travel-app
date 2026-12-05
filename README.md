@@ -45,6 +45,8 @@ Untuk mengimpor rundown, buka editor paket di dashboard admin. Tempel catatan at
 
 Kebutuhan dan cakupan produk dirangkum di [`PRD Nusantara Journey Travel App.md`](PRD%20Nusantara%20Journey%20Travel%20App.md).
 
+Instruksi dan contoh prompt AI untuk draf deskripsi serta rundown itinerary ada di [`Prompts.md`](Prompts.md).
+
 ## Data usaha dan paket
 
 - Nomor WhatsApp yang digunakan situs: `0823 8957 1315`.

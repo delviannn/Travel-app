@@ -12,6 +12,7 @@
 - Perubahan fitur AI itinerary telah di-merge ke `main` dan di-push. Commit merge: `0a4f63f`.
 - PRD diperbarui dan diterbitkan dalam Markdown serta PDF. Catatan wawancara tersedia sebagai dokumen terpisah dan disertakan juga di PDF PRD.
 - `AGENTS.md`, README proyek, dan panduan Supabase diperbarui agar mencerminkan fitur dan konfigurasi terkini.
+- `Prompts.md` mendokumentasikan prompt AI yang dipakai aplikasi dan contoh prompt manual untuk admin.
 
 ## Status wawancara
 
