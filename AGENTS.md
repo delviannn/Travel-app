@@ -2,7 +2,7 @@
 
 ## Project
 
-Nusantara Journey Tour & Travel is an Indonesian-language static travel catalog for a Batam-based travel business. It uses plain HTML, CSS, and browser JavaScript, with Supabase for package data, admin authentication, reviews, storage, and an AI-assisted package description function.
+Nusantara Journey Tour & Travel is an Indonesian-language static travel catalog for a Batam-based travel business. It uses plain HTML, CSS, and browser JavaScript, with Supabase for package data, admin authentication, reviews, storage, and AI-assisted package description and itinerary-draft functions.
 
 ## Important files
 
@@ -10,7 +10,8 @@ Nusantara Journey Tour & Travel is an Indonesian-language static travel catalog 
 - `styles.css`: shared design system, responsive layouts, theme styles, and component styles.
 - `app.js`, `detail.js`, `admin.js`: page behavior. `supabase-browser.js` wraps browser-side Supabase calls.
 - `supabase-config.js`: browser-safe project URL, publishable/anon key, and optional public Turnstile site key. Never put service-role keys, CAPTCHA secrets, or AI provider keys here.
-- `supabase/schema.sql` and subsequent SQL files: database schema, RLS policies, and hardening changes. `supabase/functions/`: Edge Functions.
+- `supabase/schema.sql` and subsequent SQL files: database schema, RLS policies, and hardening changes. `supabase/functions/`: Edge Functions, including `generate-package-description` and `parse-package-itinerary`.
+- `README.md`, `DESIGN.md`, `supabase/README.md`, and `PRD Nusantara Journey Travel App.md`: setup, visual guidance, deployment details, and product requirements. `progress.md` records the latest project handoff state.
 - `vercel.json`: response security headers and Content Security Policy. Update it when adding a new external script, image, API, or font origin.
 - `sw.js`, `manifest.webmanifest`, `offline.html`: progressive web app support.
 
@@ -29,9 +30,9 @@ Nusantara Journey Tour & Travel is an Indonesian-language static travel catalog 
 
 1. Visitors browse/search/filter packages, open package details, and contact the business through WhatsApp.
 2. Visitors can submit reviews; reviews are moderated before appearing publicly.
-3. Admins sign in with Supabase Auth (Turnstile CAPTCHA is configured), then manage packages/reviews and request AI-written description drafts.
+3. Admins sign in with Supabase Auth (Turnstile CAPTCHA is configured), manage packages/reviews, request AI-written description drafts, and convert pasted or `.txt`/`.md` itinerary notes into editable rundown drafts.
 4. The hero carousel advances automatically, pauses while the pointer is over the hero or keyboard focus is inside it, and supports manual previous/next controls. Respect reduced-motion preferences.
 
 ## Project-specific deployment context
 
-The production site is `https://nusantarajourney.vercel.app/`; Supabase setup and deployment notes are in `supabase/README.md`. Do not deploy, push, apply migrations, or change remote settings unless that action is requested in the conversation.
+The production site is `https://nusantarajourney.vercel.app/`; Supabase setup and deployment notes are in `supabase/README.md`. Do not deploy, push, apply migrations, or change remote settings unless that action is requested in the conversation. Keep interview answers labeled as simulated drafts until the named interviewee confirms them; never present invented responses as an actual interview transcript.

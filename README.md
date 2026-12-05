@@ -6,12 +6,12 @@ Website katalog dan aplikasi web progresif (PWA) untuk Nusantara Journey Tour & 
 
 ## Fitur
 
-- Katalog paket dengan pencarian, filter, dan halaman detail.
+- Katalog paket dengan pencarian, filter, dan halaman detail yang menampilkan urutan kegiatan itinerary per hari.
 - Informasi layanan, visi dan misi, testimoni, serta kontak usaha.
 - Formulir ulasan pelanggan dengan rating. Ulasan menunggu persetujuan admin sebelum ditampilkan; ulasan panjang memiliki tombol **Baca selengkapnya** dan tanggal kirim.
 - Dashboard admin untuk mengelola paket, foto/video, dan ulasan.
 - Tema terang/gelap, tampilan responsif, carousel, dan dukungan instalasi serta akses offline PWA.
-- Cloudflare Turnstile untuk login admin dan Edge Function untuk membuat draf deskripsi paket dengan Gemini.
+- Cloudflare Turnstile untuk login admin dan Edge Functions Gemini untuk membuat draf deskripsi paket serta mengubah catatan itinerary menjadi draf rundown per hari.
 - Rate limit server-side kiriman ulasan: maksimal tiga ulasan per alamat IP per jam.
 
 Pemesanan dan pembayaran online belum tersedia. Pengunjung menghubungi tim untuk bertanya dan memesan melalui WhatsApp.
@@ -40,6 +40,10 @@ Frontend membaca URL Supabase, publishable/anon key, dan sitekey Turnstile dari 
 Jangan menaruh `service_role` key, Turnstile secret, atau `GEMINI_API_KEY` di file frontend atau Git. Simpan secret di pengaturan server Supabase. `.env.example` hanya contoh nama variabel dan bukan konfigurasi yang otomatis dibaca situs statis.
 
 Panduan menyiapkan Supabase, skema database, Edge Functions, migrasi rate limit, CAPTCHA, dan media ada di [`supabase/README.md`](supabase/README.md).
+
+Untuk mengimpor rundown, buka editor paket di dashboard admin. Tempel catatan atau pilih berkas `.txt`/`.md`, lalu pilih **Ubah catatan jadi rundown**. Hasil AI masuk sebagai draf yang perlu diperiksa dan disunting admin sebelum paket disimpan. Fitur ini memerlukan koneksi internet dan sesi admin aktif.
+
+Kebutuhan dan cakupan produk dirangkum di [`PRD Nusantara Journey Travel App.md`](PRD%20Nusantara%20Journey%20Travel%20App.md).
 
 ## Data usaha dan paket
 

@@ -8,6 +8,7 @@ Dokumen ini menjelaskan konfigurasi environment yang sedang digunakan serta cara
 - Turnstile untuk autentikasi admin sudah dikonfigurasi dan berhasil berfungsi. Sitekey berada di konfigurasi browser; secret pasangannya disimpan di Supabase Auth.
 - Migrasi `harden-ai-abuse.sql` sudah diterapkan pada proyek yang ada. Migrasi ini menambah kuota lima permintaan AI per admin per menit.
 - Edge Function `generate-package-description` sudah dideploy dan memakai Gemini melalui secret server `GEMINI_API_KEY`.
+- Edge Function `parse-package-itinerary` sudah dideploy. Fungsi ini mengubah catatan itinerary menjadi draf rundown harian untuk admin.
 - Kode rate limit ulasan publik sudah tersedia: maksimal tiga kiriman per IP per jam. Pada proyek produksi, fitur aktif setelah migrasi `enable-public-review-submissions.sql`, Edge Function `submit-public-review`, dan frontend terbaru diterapkan.
 
 ## Menyiapkan proyek baru
@@ -54,16 +55,17 @@ Fungsi memeriksa `apikey` terhadap public key yang diinjeksi Edge Runtime. Fungs
 
 ### 4. Fungsi AI
 
-Fungsi `generate-package-description` memerlukan secret server `GEMINI_API_KEY`. Secara opsional, atur `GEMINI_MODEL` ke model yang tersedia untuk akun Gemini.
+Fungsi `generate-package-description` dan `parse-package-itinerary` menggunakan secret server `GEMINI_API_KEY`. Secara opsional, atur `GEMINI_MODEL` ke model yang tersedia untuk akun Gemini. Kedua fungsi memeriksa sesi dan profil admin aktif serta memakai RPC kuota lima permintaan per admin per menit dari `harden-ai-abuse.sql`.
 
 ```sh
 supabase login
 supabase link --project-ref YOUR_PROJECT_REF
 supabase secrets set GEMINI_API_KEY=YOUR_GEMINI_API_KEY GEMINI_MODEL=gemini-3.5-flash-lite
 supabase functions deploy generate-package-description
+supabase functions deploy parse-package-itinerary
 ```
 
-Fungsi `generate-package-description` membatasi body permintaan hingga 8 KB, memeriksa sesi dan profil admin aktif, membatasi kuota melalui RPC database, dan mengizinkan origin yang tercantum. Jika memakai domain lain, atur secret `ALLOWED_ORIGINS` sebagai daftar origin persis yang dipisahkan koma, lalu deploy ulang fungsi.
+Fungsi `generate-package-description` membatasi body permintaan hingga 8 KB. Fungsi `parse-package-itinerary` membatasi catatan hingga 12 KB, mengembalikan maksimum 10 hari dengan 20 kegiatan per hari, dan tidak membuat jam atau rincian yang tidak ada di catatan. Keduanya membatasi kuota melalui RPC database dan memeriksa admin aktif. Jika memakai domain lain, atur secret `ALLOWED_ORIGINS` sebagai daftar origin persis yang dipisahkan koma, lalu deploy ulang fungsi yang digunakan.
 
 Jangan commit key sungguhan. `.gitignore` mengecualikan file `.env`; `.env.example` hanya untuk nama variabel contoh.
 
