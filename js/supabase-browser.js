@@ -105,15 +105,28 @@
         throw videoUploadError;
       }
     }
+    const baseSlug = slugify(item.name);
+    const uniqueSuffix = `-${String(item.id).replace(/-/g, '').toLowerCase()}`;
+    const { data: slugOwner, error: slugLookupError } = await client.from('tour_packages')
+      .select('id').eq('slug', baseSlug).neq('id', item.id).limit(1).maybeSingle();
+    if (slugLookupError) {
+      if (uploadedPhotoPath) await client.storage.from(bucket).remove([uploadedPhotoPath]);
+      if (uploadedVideoPath) await client.storage.from(videoBucket).remove([uploadedVideoPath]);
+      throw slugLookupError;
+    }
     const row = {
-      ...(oldItem?.id ? { id: item.id } : {}), name: item.name, slug: slugify(item.name),
+      ...(oldItem?.id ? { id: item.id } : {}), name: item.name, slug: slugOwner ? `${baseSlug}${uniqueSuffix}` : baseSlug,
       destination: item.destination, category: item.category, duration: item.duration,
       price_start: item.price, video_url: videoPath ? null : (item.videoUrl || null), video_path: videoPath, description: item.description, itinerary: item.itinerary,
       inclusions: item.included, exclusions: item.excluded, cover_photo_path: photoPath,
       cover_photo_alt: item.imageAlt || `Pemandangan ${item.destination}`,
       visible: item.visible, updated_at: new Date().toISOString()
     };
-    const { data: savedRow, error } = await client.from('tour_packages').upsert(row).select().single();
+    let { data: savedRow, error } = await client.from('tour_packages').upsert(row).select().single();
+    if (error?.code === '23505' && row.slug === baseSlug) {
+      row.slug = `${baseSlug}${uniqueSuffix}`;
+      ({ data: savedRow, error } = await client.from('tour_packages').upsert(row).select().single());
+    }
     if (error) {
       if (uploadedPhotoPath) await client.storage.from(bucket).remove([uploadedPhotoPath]);
       if (uploadedVideoPath) await client.storage.from(videoBucket).remove([uploadedVideoPath]);
