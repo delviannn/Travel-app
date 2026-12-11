@@ -17,6 +17,14 @@
   const captchaWidgets = { login: null, password: null };
   const captchaPending = { login: false, password: false };
 
+  function showPackageSaveMessage(message, kind = '') {
+    const nodes = [$('#packageMessage'), $('#packageSaveMessage')];
+    nodes.forEach(node => {
+      node.textContent = message;
+      node.className = `inline-message ${kind}`.trim();
+    });
+  }
+
   function syncCaptchaButton(kind) {
     if (!captchaSiteKey) return;
     const button = kind === 'login' ? $('#loginSubmit') : $('#changePass');
@@ -179,6 +187,7 @@
     $('#formHeading').textContent = 'Tambah paket';
     $('#cancelEdit').classList.add('hidden');
     $('#packageMessage').textContent = '';
+    $('#packageSaveMessage').textContent = '';
     renderItineraryDays();
     renderPackageItems('excludedItems', 'data-excluded-item');
   }
@@ -197,6 +206,7 @@
     $('#formHeading').textContent = 'Edit paket';
     $('#cancelEdit').classList.remove('hidden');
     $('#packageMessage').textContent = '';
+    $('#packageSaveMessage').textContent = '';
     $('#pName').focus();
     document.querySelector('.package-editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -326,7 +336,15 @@
 
   $('#packageForm').addEventListener('submit', async event => {
     event.preventDefault();
-    const button = event.submitter || $('#packageForm button[type="submit"]');
+    const form = $('#packageForm');
+    const button = $('#savePackageButton');
+    const invalidField = form.querySelector(':invalid');
+    if (invalidField) {
+      showPackageSaveMessage(`Periksa kolom yang belum valid: ${invalidField.validationMessage}` , 'error');
+      invalidField.focus();
+      invalidField.reportValidity();
+      return;
+    }
     const existingId = $('#editId').value;
     const oldItem = packages.find(item => item.id === existingId);
     const file = $('#pImage').files[0];
@@ -348,8 +366,9 @@
       imageAlt: oldItem?.imageAlt || '',
       visible: oldItem?.visible !== false
     };
-    if (videoFile && (videoFile.type !== 'video/mp4' || videoFile.size > 30 * 1024 * 1024)) {
-      $('#packageMessage').textContent = 'Video harus MP4 dengan ukuran maksimal 30 MB.';
+    const videoHasMp4Type = videoFile && /\.mp4$/i.test(videoFile.name);
+    if (videoFile && (!videoHasMp4Type || videoFile.size > 30 * 1024 * 1024)) {
+      showPackageSaveMessage('Video harus berformat MP4 dan maksimal 30 MB.', 'error');
       return;
     }
     if (item.videoUrl) {
@@ -358,7 +377,7 @@
       const supabaseOrigin = window.NJ_SUPABASE_CONFIG?.url ? new URL(window.NJ_SUPABASE_CONFIG.url).origin : '';
       const allowedHosts = ['cdn.coverr.co', 'videos.pexels.com', 'cdn.pixabay.com'];
       if (!video || video.protocol !== 'https:' || !video.pathname.toLowerCase().endsWith('.mp4') || (!allowedHosts.includes(video.hostname) && video.origin !== location.origin && video.origin !== supabaseOrigin)) {
-        $('#packageMessage').textContent = 'Masukkan URL file MP4 langsung dari Coverr, Pexels, Pixabay, atau situs ini.';
+        showPackageSaveMessage('Masukkan URL file MP4 langsung dari Coverr, Pexels, Pixabay, atau situs ini.', 'error');
         return;
       }
     }
@@ -391,9 +410,11 @@
       notifyCatalogChanged();
       showMessage(oldItem ? 'Paket berhasil diperbarui dan katalog disegarkan.' : 'Paket berhasil ditambahkan dan katalog disegarkan.', 'success');
     } catch (error) {
-      $('#packageMessage').textContent = error.message || 'Paket gagal disimpan. Periksa koneksi lalu coba lagi.';
+      showPackageSaveMessage(error.message || 'Paket gagal disimpan. Periksa koneksi lalu coba lagi.', 'error');
+      $('#packageSaveMessage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } finally {
       button.disabled = false;
+      button.textContent = originalButtonText;
     }
   });
 

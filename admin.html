@@ -39,7 +39,7 @@
       <div class="admin-workspace">
         <section class="admin-panel package-editor">
           <div class="admin-panel-heading"><div><div class="eyebrow dark">KATALOG</div><h2 id="formHeading">Tambah paket</h2></div><button id="cancelEdit" class="text-button hidden" type="button">Batalkan edit</button></div>
-          <form id="packageForm" class="admin-form">
+          <form id="packageForm" class="admin-form" novalidate>
             <input type="hidden" id="editId">
             <label>Nama paket<input id="pName" required maxlength="120" placeholder="Contoh: Batam City Discovery"></label>
             <div class="row"><label>Destinasi<input id="pDestination" required maxlength="160" placeholder="Contoh: Batam"></label><label>Kategori<select id="pCategory"><option>Domestik</option><option>Internasional</option></select></label></div>
@@ -62,7 +62,8 @@
             <label>Upload video MP4 <span class="field-note">Pilih file dari perangkat. Maksimal 30 MB.</span><input id="pVideoFile" type="file" accept="video/mp4"></label>
             <label>Atau tautan video MP4 <span class="field-note">URL file langsung dari Coverr, Pexels, atau Pixabay.</span><input id="pVideoUrl" type="url" inputmode="url" placeholder="https://.../video.mp4"></label>
             <label>Foto paket <span class="field-note">JPG, PNG, WebP · maksimal 5 MB</span><input id="pImage" type="file" accept="image/jpeg,image/png,image/webp"></label>
-            <button class="button navy" type="submit">Simpan paket</button>
+            <button id="savePackageButton" class="button navy" type="submit">Simpan paket</button>
+            <p id="packageSaveMessage" class="inline-message" role="status" aria-live="polite"></p>
           </form>
         </section>
         <section class="admin-panel package-list-panel">

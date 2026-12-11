@@ -5,6 +5,7 @@
   const client = ready ? window.supabase.createClient(config.url, config.anonKey) : null;
   const bucket = 'package-photos';
   const videoBucket = 'package-videos';
+  const isMp4File = file => file && /\.mp4$/i.test(file.name);
   const fallbackImages = {
     'batam-bintan-escape': './assets/batam-bintan.jpg',
     'batam-city-discovery': './assets/batam-city.jpg',
@@ -77,7 +78,7 @@
   async function savePackage(item, file, oldItem, videoFile) {
     const { data: authData } = await client.auth.getUser();
     if (!authData.user) throw new Error('Sesi admin berakhir. Silakan masuk kembali.');
-    if (videoFile && (videoFile.type !== 'video/mp4' || videoFile.size > 30 * 1024 * 1024)) throw new Error('Video harus MP4 dengan ukuran maksimal 30 MB.');
+    if (videoFile && (!isMp4File(videoFile) || videoFile.size > 30 * 1024 * 1024)) throw new Error('Video harus berformat MP4 dan maksimal 30 MB.');
     let photoPath = oldItem?.imagePath || null;
     let uploadedPhotoPath = null;
     let uploadedVideoPath = null;
