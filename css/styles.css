@@ -295,3 +295,4 @@
 .hero-copy>p,.intro-text p,.section-heading p,.card p,.service-grid article p,.why-title>p,.why-list article p,.vision-card>p,.vision-partnership p,.mission-card li,.profile-destinations-heading p,.contact-copy>p,.contact-card p,.testimonial-empty p,.public-review-heading p,.detail-description,.detail-intro>p,.detail-section-heading>p,.itinerary-item p,.inclusion-card ul,.booking-note,.booking-small{font-weight:500}
 .intro-text p{font-size:clamp(16px,1.2vw,18px);line-height:1.8}
 @media(max-width:600px){.intro-text p{font-size:16px;line-height:1.8}}
+@media(max-width:600px){.intro-text{display:grid;gap:14px;padding:0;border:0;max-width:48ch}.intro-text p{margin:0;font-size:16px;line-height:1.75;text-wrap:pretty}.intro-text p+p{padding-top:13px;border-top:1px solid #e5e7e9}.intro-text p:last-child{padding:0 0 0 13px;border-top:0;border-left:2px solid #e4bd71;font-weight:600;color:#40566c}}
