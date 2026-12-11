@@ -288,3 +288,6 @@
 .why-list article p,.vision-partnership p,.mission-card li,.profile-destinations-heading p,.contact-card p{font-size:14px;line-height:1.75}
 @media(max-width:850px){.service-grid article p{font-size:12px}}
 @media(max-width:600px){.hero-copy>p,.intro-text p,.section-heading p,.why-title>p,.contact-copy>p{font-size:15px;line-height:1.75}.card p{font-size:12.5px;min-height:41px}.service-grid article{min-height:164px}.service-grid article p{font-size:12px;line-height:1.65}.vision-card>p{font-size:19px;line-height:1.65}.vision-partnership p,.mission-card li,.profile-destinations-heading p,.why-list article p,.contact-card p{font-size:14px;line-height:1.75}}
+.mission-card li{padding:15px 0 15px 44px;font-size:16px;line-height:1.75}
+.mission-card li::before{top:15px}
+@media(max-width:600px){.mission-card li{padding:14px 0 14px 42px;font-size:15px;line-height:1.75}.mission-card li::before{top:14px}}
